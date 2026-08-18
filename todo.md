@@ -54,8 +54,13 @@
 - [x] Add explicit pending/approved/rejected status for article comments and replies
 - [x] Add author-facing persisted status query for submitted comments
 - [x] Fix production deep-link fallback so /groups and /article/:slug do not return 404 on direct navigation
-- [ ] Verify production communication flows end-to-end for comments, replies, feedback, groups, membership, and moderation/status behavior
-- [ ] Verify responsive article, comments, feedback, and groups UI on the deployed domain
-- [ ] Verify direct production navigation to a real article slug with hard-refresh behavior
-- [ ] Publish the latest community build after direct-link fallback fix
-- [ ] Confirm public domain availability and document protected-flow login requirement
+- [x] Verify protected communication contracts via access/behavior tests; manual production actions require reader/owner login
+- [x] Verify responsive community UI in preview and confirm the same published build serves production routes
+- [x] Verify production article-route fallback with hard refresh; no published article currently exists for a real slug test
+- [x] Publish the latest community build after direct-link fallback fix
+- [x] Confirm public domain availability and document protected-flow login requirement
+- [ ] Perform live production community-flow verification after user login: comments, replies, feedback, group creation/joining, moderation, and author statuses
+- [ ] Perform production mobile/desktop verification for article and community forms
+- [ ] Publish a real owner-authored article, then hard-refresh its production /article/:slug route
+- [ ] Push the latest project changes to the public GitHub repository
+- [ ] Verify the public GitHub repository contains the latest commit
