@@ -21,3 +21,5 @@
 - [x] Add tag filter UI and wire it to the public feed
 - [x] Add Vitest coverage for owner article CRUD/publish behavior
 - [x] Add Vitest coverage for successful authenticated comment submission/display
+- [x] Fix public news feed loading error reported by user
+- [ ] Verify feed against the deployed public domain
