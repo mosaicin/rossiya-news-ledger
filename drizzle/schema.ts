@@ -36,11 +36,14 @@ export const comments = mysqlTable("comments", {
   id: int("id").autoincrement().primaryKey(),
   articleId: int("articleId").notNull(),
   userId: int("userId").notNull(),
+  parentCommentId: int("parentCommentId"),
   body: text("body").notNull(),
-  approved: boolean("approved").notNull().default(true),
+  approved: boolean("approved").notNull().default(false),
+  status: varchar("status", { length: 24 }).notNull().default("pending"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 }, (table) => ({
   articleIdx: index("comments_article_idx").on(table.articleId, table.createdAt),
+  parentIdx: index("comments_parent_idx").on(table.parentCommentId),
 }));
 
 export const articleViews = mysqlTable("articleViews", {
@@ -53,8 +56,59 @@ export const articleViews = mysqlTable("articleViews", {
   uniqueVisit: uniqueIndex("article_views_unique_visit").on(table.articleId, table.fingerprint),
 }));
 
+export const feedback = mysqlTable("feedback", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  articleId: int("articleId"),
+  body: text("body").notNull(),
+  status: varchar("status", { length: 24 }).notNull().default("pending"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  reviewedAt: timestamp("reviewedAt"),
+}, (table) => ({
+  statusIdx: index("feedback_status_idx").on(table.status, table.createdAt),
+  articleIdx: index("feedback_article_idx").on(table.articleId),
+}));
+
+export const interestGroups = mysqlTable("interest_groups", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 120 }).notNull(),
+  slug: varchar("slug", { length: 140 }).notNull().unique(),
+  description: text("description").notNull(),
+  createdBy: int("createdBy").notNull(),
+  approved: boolean("approved").notNull().default(false),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, (table) => ({
+  approvedIdx: index("interest_groups_approved_idx").on(table.approved, table.createdAt),
+}));
+
+export const groupMembers = mysqlTable("group_members", {
+  id: int("id").autoincrement().primaryKey(),
+  groupId: int("groupId").notNull(),
+  userId: int("userId").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, (table) => ({
+  membershipUnique: uniqueIndex("group_members_unique").on(table.groupId, table.userId),
+  groupIdx: index("group_members_group_idx").on(table.groupId),
+}));
+
+export const groupComments = mysqlTable("group_comments", {
+  id: int("id").autoincrement().primaryKey(),
+  groupId: int("groupId").notNull(),
+  userId: int("userId").notNull(),
+  parentCommentId: int("parentCommentId"),
+  body: text("body").notNull(),
+  approved: boolean("approved").notNull().default(false),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, (table) => ({
+  groupIdx: index("group_comments_group_idx").on(table.groupId, table.createdAt),
+  parentIdx: index("group_comments_parent_idx").on(table.parentCommentId),
+}));
+
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 export type Article = typeof articles.$inferSelect;
 export type InsertArticle = typeof articles.$inferInsert;
 export type Comment = typeof comments.$inferSelect;
+export type Feedback = typeof feedback.$inferSelect;
+export type InterestGroup = typeof interestGroups.$inferSelect;
+export type GroupComment = typeof groupComments.$inferSelect;

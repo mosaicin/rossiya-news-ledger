@@ -19,6 +19,27 @@ import {
   listPublishedArticles,
   updateArticle,
 } from "./db";
+import {
+  approveGroupComment,
+  createArticleComment,
+  createFeedback,
+  createGroup,
+  createGroupComment,
+  getGroupById,
+  isGroupMember,
+  joinGroup,
+  listArticleComments,
+  listArticleModeration,
+  listFeedback,
+  listMyArticleComments,
+  listGroupComments,
+  listGroupModeration,
+  listGroups,
+  listPendingGroups,
+  moderateArticleComment,
+  moderateGroup,
+  updateFeedbackStatus,
+} from "./communicationDb";
 
 const editorialStatus = z.enum(["verified", "unverified", "opinion"]);
 const articleInput = z.object({
@@ -66,13 +87,22 @@ export const appRouter = router({
     tags: publicProcedure.query(() => listTags()),
     externalFeed: publicProcedure.input(z.object({ query: z.string().optional(), limit: z.number().int().min(1).max(30).default(12) })).query(({ input }) => fetchExternalNews(input)),
     article: publicProcedure.input(z.object({ slug: z.string() })).query(({ input }) => getArticleBySlug(input.slug)),
-    comments: publicProcedure.input(z.object({ articleId: z.number().int() })).query(({ input }) => listComments(input.articleId)),
-    addComment: protectedProcedure.input(z.object({ articleId: z.number().int(), body: z.string().trim().min(2).max(2000) })).mutation(async ({ input, ctx }) => {
+    comments: publicProcedure.input(z.object({ articleId: z.number().int() })).query(({ input }) => listArticleComments(input.articleId)),
+    myComments: protectedProcedure.input(z.object({ articleId: z.number().int() })).query(({ input, ctx }) => listMyArticleComments(input.articleId, ctx.user.id)),
+    addComment: protectedProcedure.input(z.object({ articleId: z.number().int(), parentCommentId: z.number().int().optional(), body: z.string().trim().min(2).max(2000) })).mutation(async ({ input, ctx }) => {
       const article = await getArticleById(input.articleId);
       if (!article?.published) throw new TRPCError({ code: "NOT_FOUND", message: "Article not found" });
-      await createComment({ articleId: input.articleId, userId: ctx.user.id, body: input.body });
+      await createArticleComment({ ...input, userId: ctx.user.id });
       return { success: true } as const;
     }),
+    submitFeedback: protectedProcedure.input(z.object({ articleId: z.number().int().optional(), body: z.string().trim().min(10).max(3000) })).mutation(({ input, ctx }) => createFeedback({ ...input, userId: ctx.user.id })),
+  }),
+  groups: router({
+    list: publicProcedure.query(() => listGroups()),
+    comments: publicProcedure.input(z.object({ groupId: z.number().int() })).query(({ input }) => listGroupComments(input.groupId)),
+    create: protectedProcedure.input(z.object({ name: z.string().trim().min(3).max(120), slug: z.string().trim().min(3).max(140).regex(/^[a-z0-9-]+$/), description: z.string().trim().min(10).max(1000) })).mutation(({ input, ctx }) => createGroup({ ...input, createdBy: ctx.user.id })),
+    join: protectedProcedure.input(z.object({ groupId: z.number().int() })).mutation(async ({ input, ctx }) => { if (!(await getGroupById(input.groupId))) throw new TRPCError({ code: "NOT_FOUND", message: "Group not found" }); await joinGroup(input.groupId, ctx.user.id); return { success: true } as const; }),
+    addComment: protectedProcedure.input(z.object({ groupId: z.number().int(), parentCommentId: z.number().int().optional(), body: z.string().trim().min(2).max(2000) })).mutation(async ({ input, ctx }) => { if (!(await getGroupById(input.groupId))) throw new TRPCError({ code: "NOT_FOUND", message: "Group not found" }); if (!(await isGroupMember(input.groupId, ctx.user.id))) throw new TRPCError({ code: "FORBIDDEN", message: "Join the group before commenting" }); await createGroupComment({ ...input, userId: ctx.user.id }); return { success: true } as const; }),
   }),
   admin: router({
     articles: ownerProcedure.query(() => listAllArticles()),
@@ -82,6 +112,14 @@ export const appRouter = router({
       return updateArticle(id, normalizeArticleInput(rest));
     }),
     deleteArticle: ownerProcedure.input(z.object({ id: z.number().int() })).mutation(({ input }) => deleteArticle(input.id)),
+    feedback: ownerProcedure.query(() => listFeedback()),
+    articleComments: ownerProcedure.query(() => listArticleModeration()),
+    moderateArticleComment: ownerProcedure.input(z.object({ id: z.number().int(), approved: z.boolean() })).mutation(({ input }) => moderateArticleComment(input.id, input.approved)),
+    moderateFeedback: ownerProcedure.input(z.object({ id: z.number().int(), status: z.enum(["pending", "approved", "rejected"]) })).mutation(({ input }) => updateFeedbackStatus(input.id, input.status)),
+    pendingGroups: ownerProcedure.query(() => listPendingGroups()),
+    groupComments: ownerProcedure.query(() => listGroupModeration()),
+    moderateGroupComment: ownerProcedure.input(z.object({ id: z.number().int(), approved: z.boolean() })).mutation(({ input }) => approveGroupComment(input.id, input.approved)),
+    moderateGroup: ownerProcedure.input(z.object({ id: z.number().int(), approved: z.boolean() })).mutation(({ input }) => moderateGroup(input.id, input.approved)),
   }),
 });
 

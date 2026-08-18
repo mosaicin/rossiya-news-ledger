@@ -39,3 +39,17 @@
 - [x] Run and record a broader PII/privacy audit on the public repository and all reachable history
 - [x] Review intentionally published memoir attribution and document retained versus redacted personal data
 - [x] Update the public-release audit with final PII findings and remediation status
+- [x] Add authenticated reader feedback form for suggestions and article comments
+- [x] Add threaded replies to comments with safe depth limits
+- [x] Add interest groups with membership and group discussions
+- [x] Add owner moderation controls for feedback, comments, replies, and groups
+- [x] Add privacy/safety notices and validation for user submissions
+- [x] Add database migration and access-control tests for communication features
+- [ ] Verify communication flows and responsive UI in production
+- [x] Fix communication helper compatibility with existing mocked database tests
+- [x] Fix public feed test timeout by isolating database access in the test
+- [x] Add owner queue for pending interest groups and approval controls
+- [x] Add owner queue and approve/reject controls for article comments and replies
+- [x] Show pending/rejected states for article comment submissions
+- [x] Add explicit pending/approved/rejected status for article comments and replies
+- [x] Add author-facing persisted status query for submitted comments

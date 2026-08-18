@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Memoir from "./pages/Memoir";
+import Groups from "./pages/Groups";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -13,6 +14,7 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/memoir"} component={Memoir} />
+      <Route path={"/groups"} component={Groups} />
       <Route path={"/admin"} component={Home} />
       <Route path={"/article/:slug"} component={Home} />
       <Route path={"/404"} component={NotFound} />
