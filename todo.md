@@ -22,5 +22,5 @@
 - [x] Add Vitest coverage for owner article CRUD/publish behavior
 - [x] Add Vitest coverage for successful authenticated comment submission/display
 - [x] Fix public news feed loading error reported by user
-- [ ] Verify feed against the deployed public domain
-- [ ] Resolve stale production bundle on the public domain after feed-state fix
+- [x] Verify feed against the deployed public domain
+- [x] Resolve stale production bundle on the public domain after feed-state fix
