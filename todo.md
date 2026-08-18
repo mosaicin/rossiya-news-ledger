@@ -16,7 +16,7 @@
 - [x] Apply refined editorial visual design
 - [x] Add Vitest coverage for access control and core article/comment behavior
 - [x] Run type checks, tests, and visual verification
-- [ ] Save final project checkpoint
+- [x] Save final project checkpoint
 - [x] Render article source and visible tag chips on public feed cards
 - [x] Add tag filter UI and wire it to the public feed
 - [x] Add Vitest coverage for owner article CRUD/publish behavior
