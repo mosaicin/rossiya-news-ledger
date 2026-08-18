@@ -62,5 +62,5 @@
 - [ ] Perform live production community-flow verification after user login: comments, replies, feedback, group creation/joining, moderation, and author statuses
 - [ ] Perform production mobile/desktop verification for article and community forms
 - [ ] Publish a real owner-authored article, then hard-refresh its production /article/:slug route
-- [ ] Push the latest project changes to the public GitHub repository
-- [ ] Verify the public GitHub repository contains the latest commit
+- [x] Push the latest project changes to the public GitHub repository
+- [x] Verify the public GitHub repository contains the latest commit
