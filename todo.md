@@ -28,7 +28,9 @@
 - [x] Add resilient source fetching, normalization, and error handling
 - [x] Integrate external items into the public feed without fabricating content
 - [x] Verify external feed on the deployed public domain
-- [ ] Add a clearly labeled first-person memoir page based on the user's recollections
-- [ ] Separate personal memories, hypotheses, and verified historical context in the memoir
-- [ ] Prepare the repository for public GitHub publication without secrets or private data
-- [ ] Publish the code to a public GitHub repository and verify its visibility
+- [x] Add a clearly labeled first-person memoir page based on the user's recollections
+- [x] Separate personal memories, hypotheses, and verified historical context in the memoir
+- [x] Prepare the repository for public GitHub publication without secrets or private data
+- [x] Publish the code to a public GitHub repository and verify its visibility
+- [ ] Run a broader secret and privacy audit on tracked files and recent history before public release
+- [ ] Document the public-release review and remove or redact sensitive data if found
