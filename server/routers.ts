@@ -5,6 +5,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { ENV } from "./_core/env";
+import { fetchExternalNews } from "./externalNews";
 import {
   createArticle,
   createComment,
@@ -63,6 +64,7 @@ export const appRouter = router({
     }),
     categories: publicProcedure.query(() => listCategories()),
     tags: publicProcedure.query(() => listTags()),
+    externalFeed: publicProcedure.input(z.object({ query: z.string().optional(), limit: z.number().int().min(1).max(30).default(12) })).query(({ input }) => fetchExternalNews(input)),
     article: publicProcedure.input(z.object({ slug: z.string() })).query(({ input }) => getArticleBySlug(input.slug)),
     comments: publicProcedure.input(z.object({ articleId: z.number().int() })).query(({ input }) => listComments(input.articleId)),
     addComment: protectedProcedure.input(z.object({ articleId: z.number().int(), body: z.string().trim().min(2).max(2000) })).mutation(async ({ input, ctx }) => {

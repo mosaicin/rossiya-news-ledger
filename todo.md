@@ -24,3 +24,7 @@
 - [x] Fix public news feed loading error reported by user
 - [x] Verify feed against the deployed public domain
 - [x] Resolve stale production bundle on the public domain after feed-state fix
+- [x] Add external RSS/API news sources with source attribution and original links
+- [x] Add resilient source fetching, normalization, and error handling
+- [x] Integrate external items into the public feed without fabricating content
+- [ ] Verify external feed on the deployed public domain
