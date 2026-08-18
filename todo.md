@@ -32,5 +32,10 @@
 - [x] Separate personal memories, hypotheses, and verified historical context in the memoir
 - [x] Prepare the repository for public GitHub publication without secrets or private data
 - [x] Publish the code to a public GitHub repository and verify its visibility
-- [ ] Run a broader secret and privacy audit on tracked files and recent history before public release
-- [ ] Document the public-release review and remove or redact sensitive data if found
+- [x] Run a broader secret and privacy audit on tracked files and recent history before public release
+- [x] Document the public-release review and remove or redact sensitive data if found
+- [x] Audit the complete public GitHub repository state and all reachable commit history for secrets and private data
+- [x] Document the complete-history audit and confirm whether remediation or secret rotation is required
+- [x] Run and record a broader PII/privacy audit on the public repository and all reachable history
+- [x] Review intentionally published memoir attribution and document retained versus redacted personal data
+- [x] Update the public-release audit with final PII findings and remediation status
