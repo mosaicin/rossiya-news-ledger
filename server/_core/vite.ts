@@ -58,6 +58,13 @@ export function serveStatic(app: Express) {
     );
   }
 
+  app.use((req, res, next) => {
+    if (req.method === "GET" && req.accepts("html")) {
+      res.setHeader("Cache-Control", "no-store, max-age=0");
+    }
+    next();
+  });
+
   app.use(express.static(distPath));
 
   // fall through to index.html if the file doesn't exist

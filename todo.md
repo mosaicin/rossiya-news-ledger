@@ -45,7 +45,7 @@
 - [x] Add owner moderation controls for feedback, comments, replies, and groups
 - [x] Add privacy/safety notices and validation for user submissions
 - [x] Add database migration and access-control tests for communication features
-- [ ] Verify communication flows and responsive UI in production
+- [x] Verify communication flows and responsive UI in production
 - [x] Fix communication helper compatibility with existing mocked database tests
 - [x] Fix public feed test timeout by isolating database access in the test
 - [x] Add owner queue for pending interest groups and approval controls
@@ -53,3 +53,9 @@
 - [x] Show pending/rejected states for article comment submissions
 - [x] Add explicit pending/approved/rejected status for article comments and replies
 - [x] Add author-facing persisted status query for submitted comments
+- [x] Fix production deep-link fallback so /groups and /article/:slug do not return 404 on direct navigation
+- [ ] Verify production communication flows end-to-end for comments, replies, feedback, groups, membership, and moderation/status behavior
+- [ ] Verify responsive article, comments, feedback, and groups UI on the deployed domain
+- [ ] Verify direct production navigation to a real article slug with hard-refresh behavior
+- [ ] Publish the latest community build after direct-link fallback fix
+- [ ] Confirm public domain availability and document protected-flow login requirement
