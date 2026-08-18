@@ -1,0 +1,23 @@
+# Project TODO
+
+- [x] Define article, category, tag, and comment data model
+- [x] Enforce public read access for news content
+- [x] Enforce owner-only access for article administration
+- [x] Add article create, edit, delete, and publish workflows
+- [x] Add rich text article editor with editorial status controls
+- [x] Build public news feed with metadata and category tags
+- [x] Build full article detail page
+- [x] Add unmistakable opinion/unverified editorial labels
+- [x] Add category and tag filtering
+- [x] Add keyword search
+- [x] Add paginated feed navigation
+- [x] Add authenticated reader comments
+- [x] Build responsive mobile-first navigation and footer
+- [x] Apply refined editorial visual design
+- [x] Add Vitest coverage for access control and core article/comment behavior
+- [x] Run type checks, tests, and visual verification
+- [ ] Save final project checkpoint
+- [x] Render article source and visible tag chips on public feed cards
+- [x] Add tag filter UI and wire it to the public feed
+- [x] Add Vitest coverage for owner article CRUD/publish behavior
+- [x] Add Vitest coverage for successful authenticated comment submission/display
